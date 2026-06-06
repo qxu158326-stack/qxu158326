@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>History - Chinese Embroidery Heritage</title>
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        /* 历史渊源页面特有样式 */
+        .history-section {
+            padding: 120px 0 80px;
+            background-color: #f5f0e6;
+        }
+
+        .history-section h2 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 80px;
+            position: relative;
+        }
+
+        .history-section h2::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 4px;
+            background-color: #D4AF37;
+        }
+
+        /* 时间轴样式 */
+        .timeline {
+            position: relative;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 6px;
+            background-color: #D4AF37;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -3px;
+        }
+
+        .timeline-item {
+            padding: 10px 40px;
+            position: relative;
+            background-color: inherit;
+            width: 50%;
+            transition: all 0.3s ease;
+        }
+
+        .timeline-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            width: 25px;
+            height: 25px;
+            right: -17px;
+            background-color: white;
+            border: 4px solid #8C1C13;
+            top: 15px;
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        .left {
+            left: 0;
+        }
+
+        .right {
+            left: 50%;
+        }
+
+        .left::before {
+            content: " ";
+            height: 0;
+            position: absolute;
+            top: 22px;
+            width: 0;
+            z-index: 1;
+            right: 30px;
+            border: medium solid #f5f0e6;
+            border-width: 10px 0 10px 10px;
+            border-color: transparent transparent transparent #f5f0e6;
+        }
+
+        .right::before {
+            content: " ";
+            height: 0;
+            position: absolute;
+            top: 22px;
+            width: 0;
+            z-index: 1;
+            left: 30px;
+            border: medium solid #f5f0e6;
+            border-width: 10px 10px 10px 0;
+            border-color: transparent #f5f0e6 transparent transparent;
+        }
+
+        .right::after {
+            left: -16px;
+        }
+
+        .timeline-content {
+            padding: 20px 30px;
+            background-color: #f5f0e6;
+            position: relative;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .timeline-item:hover .timeline-content {
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .timeline-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: #8C1C13;
+        }
+
+        .timeline-period {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #D4AF37;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .timeline-content p {
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+
+        .timeline-image-wrapper {
+            width: 100%;
+            overflow: hidden;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .timeline-image {
+            width: 100%;
+            height: auto;
+            max-height: 250px;
+            object-fit: contain;
+            display: block;
+        }
+
+        .timeline-details {
+            display: none;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #ddd;
+        }
+
+        .timeline-item:hover .timeline-details {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        /* 关键事件区域 */
+        .key-events {
+            padding: 80px 0;
+            background-color: #f9f6f0;
+        }
+
+        .key-events h2 {
+            font-size: 2.2rem;
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        .key-events h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background-color: #D4AF37;
+        }
+
+        .events-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+        }
+
+        .event-item {
+            background-color: #fff;
+            border-radius: 10px;
+            overflow: hidden;
+            width: calc(33.333% - 20px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .event-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .event-image-container {
+            width: 100%;
+            height: 250px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #f5f0e6;
+        }
+
+        .event-image {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            transition: transform 0.3s ease;
+        }
+
+        .event-item:hover .event-image {
+            transform: scale(1.05);
+        }
+
+        .event-content {
+            padding: 20px;
+        }
+
+        .event-content h3 {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+        }
+
+        .event-content p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* 文化价值区域 */
+        .cultural-value {
+            padding: 80px 0;
+            background-color: #fff;
+            text-align: center;
+        }
+
+        .cultural-value h2 {
+            font-size: 2.2rem;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .cultural-value h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background-color: #D4AF37;
+        }
+
+        .cultural-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .cultural-content p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .quote {
+            font-style: italic;
+            font-size: 1.2rem;
+            color: #8C1C13;
+            margin: 30px 0;
+            padding: 20px;
+            border-left: 4px solid #D4AF37;
+            text-align: left;
+        }
+
+        /* 动画效果 */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 992px) {
+            .event-card {
+                width: calc(50% - 15px);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .timeline::after {
+                left: 31px;
+            }
+
+            .timeline-item {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+            }
+
+            .timeline-item::after {
+                left: 15px;
+            }
+
+            .left::after,
+            .right::after {
+                left: 15px;
+            }
+
+            .left::before,
+            .right::before {
+                left: 60px;
+                border: medium solid #f5f0e6;
+                border-width: 10px 10px 10px 0;
+                border-color: transparent #f5f0e6 transparent transparent;
+            }
+
+            .right {
+                left: 0%;
+            }
+
+            .event-card {
+                width: 100%;
+                max-width: 400px;
+            }
+
+            .history-section h2,
+            .key-events h2,
+            .cultural-value h2 {
+                font-size: 1.8rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .history-section {
+                padding: 100px 0 60px;
+            }
+
+            .key-events,
+            .cultural-value {
+                padding: 60px 0;
+            }
+
+            .timeline-content h3 {
+                font-size: 1.3rem;
+            }
+
+            .timeline-period {
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <header class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">Embroidery Culture</a>
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="history.html" class="active">History</a>
+                <a href="types.html">Embroidery Types</a>
+                <a href="works.html">Classic Works</a>
+                <a href="techniques.html">Techniques</a>
+            </nav>
+            <div class="mobile-menu-btn">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </header>
+
+    <!-- History Section -->
+    <section class="history-section">
+        <div class="container">
+            <h2>History of Embroidery</h2>
+
+            <!-- 时间轴展示 -->
+            <div class="timeline">
+                <div class="timeline-item left">
+                    <div class="timeline-content">
+                        <h4>Shang and Zhou Dynasties (Origins)</h4>
+                        <div class="timeline-image-wrapper">
+                            <img src="images/商周时代.jpg" alt="Shang-Zhou embroidery" class="timeline-image">
+                        </div>
+                        <p>Embroidery originated during the Shang and Zhou dynasties. The earliest examples were unearthed from the tomb of Fu Hao at Yin Xu in Anyang, Henan, dating back more than 3,000 years.</p>
+                        <p>At that time, embroidery techniques were simple and mainly used for clothing decoration, with patterns dominated by geometric motifs.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item right">
+                    <div class="timeline-content">
+                        <h4>Warring States Period (Development)</h4>
+                        <div class="timeline-image-wrapper">
+                            <img src="images/战国时代.jpg" alt="Warring States embroidery" class="timeline-image">
+                        </div>
+                        <p>During the Warring States period, embroidery techniques continued to develop, with a variety of stitches appearing and increasingly rich patterns featuring auspicious symbols such as dragons, phoenixes, and cloud motifs.</p>
+                        <p>In 1982, embroidered pieces from Tomb No. 1 at Mashan in Jiangling, Hubei, were unearthed. They are among the earliest surviving examples of Chinese embroidery.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item left">
+                    <div class="timeline-content">
+                        <h4>Sui and Tang Dynasties (Flourishing)</h4>
+                        <div class="timeline-image-wrapper">
+                            <img src="images/隋唐时代.jpg" alt="Tang dynasty embroidery" class="timeline-image">
+                        </div>
+                        <p>During the Sui and Tang dynasties, embroidery reached a new height. Both stitch techniques and decorative patterns became more mature and diverse.</p>
+                        <p>In the Tang dynasty, embroidery began to be used not only on clothing but also for religious art pieces, such as Buddha images and ceremonial banners, giving rise to the famous art of embroidery portraits.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item right">
+                    <div class="timeline-content">
+                        <h4>Song and Yuan Dynasties (Innovation)</h4>
+                        <div class="timeline-image-wrapper">
+                            <img src="images/宋元时代.jpg" alt="Song dynasty embroidery" class="timeline-image">
+                        </div>
+                        <p>During the Song and Yuan dynasties, embroidery underwent significant innovation with the emergence of "painting embroidery," which combined painting techniques and embroidery craftsmanship to bring greater artistic value to the works.</p>
+                        <p>The Song dynasty also saw the rise of dedicated embroidery workshops and craftsmen, and embroidery began to spread from the imperial court to the common people.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item left">
+                    <div class="timeline-content">
+                        <h4>Ming and Qing Dynasties (Golden Age)</h4>
+                        <div class="timeline-image-wrapper">
+                            <img src="images/明清时代.jpg" alt="Ming dynasty embroidery" class="timeline-image">
+                        </div>
+                        <p>During the Ming and Qing dynasties, embroidery craftsmanship reached its peak. The four famous embroidery schools of Suzhou, Xiang, Guangdong, and Shu emerged, each developing its own distinctive regional style.</p>
+                        <p>Embroidery works from this period featured a wide range of themes, exquisite stitch techniques, and vibrant colors, becoming treasures of traditional Chinese craft.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item right">
+                    <div class="timeline-content">
+                        <h4>Modern Era (Preservation and Innovation)</h4>
+                        <div class="timeline-image-wrapper">
+                            <img src="images/近现代.jpg" alt="Modern embroidery" class="timeline-image">
+                        </div>
+                        <p>Since modern times, embroidery has continued to innovate while preserving traditional techniques, with new stitches such as random-stitch embroidery emerging.</p>
+                        <p>Today, embroidery is not only a traditional craft but also a cultural symbol widely used in fashion, home decor, and art collections.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Key Events and Figures -->
+    <section class="events-section">
+        <div class="container">
+            <h3>Key Events and Figures</h3>
+            <div class="events-container">
+                <div class="event-item">
+                    <div class="event-image-container">
+                        <img src="images/丝绸之路.jpg" alt="丝绸之路" class="event-image">
+                    </div>
+                    <div class="event-content">
+                        <h4>The Silk Road and Embroidery Exchange</h4>
+                        <p>The opening of the Silk Road promoted cultural exchange between East and West and helped spread embroidery techniques. Chinese silk and embroidery reached the West and were admired for their elegance.</p>
+                        <p>At the same time, Western embroidery techniques and motifs were introduced into China, enriching the expressive forms of Chinese embroidery.</p>
+                    </div>
+                </div>
+
+                <div class="event-item">
+                    <div class="event-image-container">
+                        <img src="images/刺绣珍宝.jpg" alt="马王堆汉墓" class="event-image">
+                    </div>
+                    <div class="event-content">
+                        <h4>Embroidery Treasures from Mawangdui Tombs</h4>
+                        <p>In 1972, a large number of exquisite embroidered artifacts were unearthed from the Mawangdui Han tombs in Changsha, including pieces such as "Chengyun Embroidery" and "Xinqi Embroidery." These artifacts were well preserved and craftsmanship was superb, providing important material evidence for studying Han dynasty embroidery.</p>
+                        <p>The embroidery pieces feature varied stitches, fine patterns, and bright colors, showcasing the advanced embroidery techniques of the Han period.</p>
+                    </div>
+                </div>
+
+                <div class="event-item">
+                    <div class="event-image-container">
+                        <img src="images/刺绣大师.jpg" alt="罗绣娥" class="event-image">
+                    </div>
+                    <div class="event-content">
+                        <h4>Embroidery Master Shen Shou</h4>
+                        <p>Shen Shou (1874–1921) was a modern embroidery artist from Suzhou, Jiangsu. Building on traditional embroidery, he absorbed Western painting techniques of light and shadow perspective and created the "random-stitch embroidery" technique, greatly enhancing the artistic expressiveness of embroidery.</p>
+                        <p>His works won gold medals at the Panama-Pacific International Exposition, earning international recognition for Chinese embroidery. He also founded embroidery schools and trained many talented craftsmen.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cultural Value -->
+    <section class="cultural-value">
+        <div class="container">
+            <h2>Cultural Value of Embroidery</h2>
+            <div class="cultural-content">
+                <p>Chinese embroidery is not only a traditional craft but also an important carrier of Chinese culture, with deep cultural meaning and artistic value.</p>
+
+                <div class="quote">
+                    "Embroidery weaves its words, its craftsmanship is divine." — Zhou Li: Kao Gong Ji
+                </div>
+
+                <p>Embroidery has merged with poetry, calligraphy, and painting. Many embroidered works are inspired by poetic imagery or based on paintings, expressing literary and pictorial beauty through needle and thread and forming a distinctive artistic style.</p>
+
+                <p>Embroidery also reflects the social life, aesthetics, and cultural traditions of different periods, making it an important material source for studying ancient Chinese society, history, and art. Through embroidery, we can understand the lifestyles, emotions, and values of earlier generations.</p>
+
+                <p>Today, embroidery has become one of the important symbols of Chinese culture, listed as an intangible cultural heritage and widely protected and preserved.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <h3>Chinese Embroidery Culture</h3>
+                    <p>Preserving a thousand-year craft, celebrating Chinese culture</p>
+                </div>
+                <div class="footer-links">
+                    <a href="index.html">Home</a>
+                    <a href="history.html">History</a>
+                    <a href="types.html">Embroidery Types</a>
+                    <a href="works.html">Classic Works</a>
+                    <a href="techniques.html">Techniques</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+
+</html>

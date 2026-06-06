@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Classic Works - Chinese Embroidery Heritage</title>
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        /* 经典作品页面特有样式 */
+        .works-section {
+            padding: 120px 0 80px;
+            background-color: #f5f0e6;
+        }
+
+        .works-section h2 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 80px;
+            position: relative;
+        }
+
+        .works-section h2::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 4px;
+            background-color: #D4AF37;
+        }
+
+        /* 筛选按钮 */
+        .filter-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-bottom: 50px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background-color: #f5f0e6;
+            color: #333;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn:hover {
+            background-color: #D4AF37;
+            color: #fff;
+        }
+
+        .filter-btn.active {
+            background-color: #8C1C13;
+            color: #fff;
+        }
+
+        /* 作品画廊 */
+        .works-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .work-item {
+            background-color: #f5f0e6;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .work-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .work-image {
+            width: 100%;
+            height: 250px;
+            object-fit: contain;
+            background-color: #f0e8d8;
+            display: block;
+            margin: 0 auto;
+            padding: 10px;
+            transition: all 0.5s ease;
+        }
+
+        .work-item:hover .work-image {
+            transform: scale(1.03);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .work-content {
+            padding: 20px;
+        }
+
+        .work-content h3 {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            color: #8C1C13;
+        }
+
+        .work-meta {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .work-type {
+            background-color: #D4AF37;
+            color: #fff;
+            padding: 3px 10px;
+            border-radius: 3px;
+            font-size: 0.8rem;
+        }
+
+        .work-year {
+            font-style: italic;
+        }
+
+        .work-content p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* 重点作品推荐 */
+        .featured-works {
+            padding: 80px 0;
+            background-color: #f9f6f0;
+        }
+
+        .featured-works h2 {
+            font-size: 2.2rem;
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        .featured-works h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background-color: #D4AF37;
+        }
+
+        .featured-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            justify-content: center;
+        }
+
+        .featured-item {
+            background-color: #fff;
+            border-radius: 10px;
+            overflow: hidden;
+            width: calc(33.333% - 27px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .featured-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .featured-image {
+            width: 100%;
+            height: 300px;
+            object-fit: contain;
+            background-color: #f0e8d8;
+            display: block;
+            margin: 0 auto;
+            padding: 15px;
+            transition: all 0.5s ease;
+        }
+
+        .featured-content {
+            padding: 25px;
+        }
+
+        .featured-content h3 {
+            font-size: 1.6rem;
+            margin-bottom: 15px;
+            color: #8C1C13;
+        }
+
+        .featured-meta {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            font-size: 1rem;
+            color: #666;
+        }
+
+        .featured-content p {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        /* 大图模态框 */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            z-index: 2000;
+            overflow: auto;
+        }
+
+        .modal-content {
+            position: relative;
+            margin: 10% auto;
+            max-width: 80%;
+            max-height: 80vh;
+        }
+
+        .modal-image {
+            width: 100%;
+            height: auto;
+            max-height: 70vh;
+            object-fit: contain;
+            border-radius: 5px;
+            display: block;
+            margin: 0 auto;
+            background-color: #fff;
+            padding: 20px;
+        }
+
+        .modal-details {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 5px;
+            margin-top: 15px;
+        }
+
+        .modal-details h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: #8C1C13;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 35px;
+            color: #fff;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .close-modal:hover {
+            color: #D4AF37;
+        }
+
+        .modal-prev,
+        .modal-next {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: rgba(255, 255, 255, 0.3);
+            color: #fff;
+            border: none;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            font-size: 1.8rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+
+        .modal-prev {
+            left: -80px;
+        }
+
+        .modal-next {
+            right: -80px;
+        }
+
+        .modal-prev:hover,
+        .modal-next:hover {
+            background-color: rgba(255, 255, 255, 0.5);
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 992px) {
+            .works-gallery {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .featured-item {
+                width: calc(50% - 20px);
+            }
+
+            .modal-prev,
+            .modal-next {
+                width: 50px;
+                height: 50px;
+                font-size: 1.5rem;
+            }
+
+            .modal-prev {
+                left: -10px;
+            }
+
+            .modal-next {
+                right: -10px;
+            }
+        }
+
+        @media (max-width: 768px) {
+
+            .works-section h2,
+            .featured-works h2 {
+                font-size: 1.8rem;
+            }
+
+            .works-gallery {
+                grid-template-columns: 1fr;
+                padding: 0 20px;
+            }
+
+            .featured-item {
+                width: 100%;
+                max-width: 500px;
+            }
+
+            .modal-content {
+                max-width: 95%;
+                margin: 20% auto;
+            }
+
+            .close-modal {
+                top: -5px;
+                right: 15px;
+                font-size: 30px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .works-section {
+                padding: 100px 0 60px;
+            }
+
+            .featured-works {
+                padding: 60px 0;
+            }
+
+            .filter-buttons {
+                gap: 10px;
+            }
+
+            .filter-btn {
+                padding: 8px 15px;
+                font-size: 0.9rem;
+            }
+
+            .work-content h3,
+            .featured-content h3 {
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <header class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">Embroidery Culture</a>
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="history.html">History</a>
+                <a href="types.html">Embroidery Types</a>
+                <a href="works.html" class="active">Classic Works</a>
+                <a href="techniques.html">Techniques</a>
+            </nav>
+            <div class="mobile-menu-btn">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Classic Works Section -->
+    <section class="works-section">
+        <div class="container">
+            <h2>Classic Embroidery Works</h2>
+
+            <!-- Filter Buttons -->
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">All Works</button>
+                <button class="filter-btn" data-filter="suzhou">Suzhou Embroidery</button>
+                <button class="filter-btn" data-filter="xiang">Xiang Embroidery</button>
+                <button class="filter-btn" data-filter="guangdong">Guangdong Embroidery</button>
+                <button class="filter-btn" data-filter="shu">Shu Embroidery</button>
+            </div>
+
+            <!-- Works Gallery -->
+            <div class="works-gallery">
+                <!-- Suzhou Embroidery -->
+                <div class="work-item" data-type="suzhou">
+                    <img src="images/猫.jpg" alt="Suzhou Embroidery 'Cat'" class="work-image">
+                    <div class="work-content">
+                        <h3>Suzhou Embroidery "Cat"</h3>
+                        <div class="work-meta">
+                            <span class="work-type">Suzhou Embroidery</span>
+                            <span class="work-year">Modern</span>
+                        </div>
+                        <p>A Suzhou embroidery work featuring a cat, using fine stitches to render the texture and expression of the fur vividly.</p>
+                    </div>
+                </div>
+
+                <div class="work-item" data-type="suzhou">
+                    <img src="images/牡丹.jpg" alt="Suzhou Embroidery 'Peony'" class="work-image">
+                    <div class="work-content">
+                        <h3>Suzhou Embroidery "Peony"</h3>
+                        <div class="work-meta">
+                            <span class="work-type">Suzhou Embroidery</span>
+                            <span class="work-year">Qing Dynasty</span>
+                        </div>
+                        <p>A Qing dynasty Suzhou embroidery masterpiece centered on the peony, with vivid colors and delicate stitching that showcase Suzhou embroidery skill.</p>
+                    </div>
+                </div>
+
+                <div class="work-item" data-type="suzhou">
+                    <img src="images/金鱼.jpg" alt="Suzhou Embroidery 'Goldfish'" class="work-image">
+                    <div class="work-content">
+                        <h3>Suzhou Embroidery "Goldfish"</h3>
+                        <div class="work-meta">
+                            <span class="work-type">Suzhou Embroidery</span>
+                            <span class="work-year">Contemporary</span>
+                        </div>
+                        <p>A contemporary Suzhou embroidery work depicting goldfish, using clever stitching to capture their movement in water.</p>
+                    </div>
+                </div>
+
+                <!-- Xiang Embroidery -->
+                <div class="work-item" data-type="xiang">
+                    <img src="images/虎.jpg" alt="Xiang Embroidery 'Tiger'" class="work-image">
+                    <div class="work-content">
+                        <h3>Xiang Embroidery "Tiger"</h3>
+                        <div class="work-meta">
+                            <span class="work-type">Xiang Embroidery</span>
+                            <span class="work-year">Qing Dynasty</span>
+                        </div>
+                        <p>One of the signature works of Xiang embroidery, featuring a tiger rendered with powerful brushed stitches to convey its majestic presence.</p>
+                    </div>
+                </div>
+
+                <div class="work-item" data-type="xiang">
+                    <img src="images/百鸟朝凤.jpg" alt="Xiang Embroidery 'Hundred Birds Paying Homage to the Phoenix'" class="work-image">
+                    <div class="work-content">
+                        <h3>Xiang Embroidery "Hundred Birds Paying Homage to the Phoenix"</h3>
+                        <div class="work-meta">
+                            <span class="work-type">Xiang Embroidery</span>
+                            <span class="work-year">Contemporary</span>
+                        </div>
+                        <p>A contemporary Xiang embroidery piece with a rich composition of birds surrounding a phoenix, featuring bold colors and varied stitch techniques.</p>
+                    </div>
+                </div>
+
+                <div class="work-item" data-type="xiang">
+                    <img src="images/花鸟图.jpg" alt="Xiang Embroidery 'Floral and Bird Scene'" class="work-image">
+                    <div class="work-content">
+                        <h3>Xiang Embroidery "Floral and Bird Scene"</h3>
+                        <div class="work-meta">
+                            <span class="work-type">Xiang Embroidery</span>
+                            <span class="work-year">Republic Era</span>
+                        </div>
+                        <p>A Republican era Xiang embroidery work featuring flowers and birds, with a simple composition, harmonious colors, and high artistic value.</p>
+                    </div>
+                </div>
+
+                <!-- Guangdong Embroidery -->
+                <div class="work-item" data-type="guangdong">
+                    <img src="images/丹凤朝阳.jpg" alt="Guangdong Embroidery 'Phoenix Welcomes the Sun'" class="work-image">
+                    <div class="work-content">
+                        <h3>Guangdong Embroidery "Phoenix Welcomes the Sun"</h3>
+                        <div class="work-meta">
+                            <span class="work-type">Guangdong Embroidery</span>
+                            <span class="work-year">Qing Dynasty</span>
+                        </div>
+                        <p>A Qing dynasty Guangdong embroidery treasure that uses gold and silver threads to depict a phoenix and the sun in a luxurious and magnificent style.</p>
+                    </div>
+                </div>
+
+                <div class="work-item" data-type="guangdong">
+                    <img src="images/龙凤呈祥.jpg" alt="Guangdong Embroidery 'Dragon and Phoenix Auspiciousness'" class="work-image">
+                    <div class="work-content">
+                        <h3>Guangdong Embroidery "Dragon and Phoenix Auspiciousness"</h3>
+                        <div class="work-meta">
+                            <span class="work-type">Guangdong Embroidery</span>
+                            <span class="work-year">Contemporary</span>
+                        </div>
+                        <p>A contemporary Guangdong embroidery work presenting a bold, richly hued dragon and phoenix motif with a strong Lingnan style.</p>
+                    </div>
+                </div>
+
+                <div class="work-item" data-type="guangdong">
+                    <img src="images/花鸟四条屏.jpg" alt="Guangdong Embroidery 'Four-Panel Floral and Bird Screen'" class="work-image">
+                    <div class="work-content">
+                        <h3>Guangdong Embroidery "Four-Panel Floral and Bird Screen"</h3>
+                        <div class="work-meta">
+                            <span class="work-type">Guangdong Embroidery</span>
+                            <span class="work-year">Republic Era</span>
+                        </div>
+                        <p>A Republican era Guangdong embroidery four-panel screen featuring seasonal flowers and birds with vivid colors and exquisite stitching.</p>
+                    </div>
+                </div>
+
+                <!-- Shu Embroidery -->
+                <div class="work-item" data-type="shu">
+                    <img src="images/熊猫.jpg" alt="Shu Embroidery 'Panda'" class="work-image">
+                    <div class="work-content">
+                        <h3>Shu Embroidery "Panda"</h3>
+                        <div class="work-meta">
+                            <span class="work-type">Shu Embroidery</span>
+                            <span class="work-year">Contemporary</span>
+                        </div>
+                        <p>A contemporary Shu embroidery representative work of a panda, using shading and padding stitches to capture its adorable appearance.</p>
+                    </div>
+                </div>
+
+                <div class="work-item" data-type="shu">
+                    <img src="images/金鱼.jpg" alt="Shu Embroidery 'Lotus Carp'" class="work-image">
+                    <div class="work-content">
+                        <h3>Shu Embroidery "Lotus Carp"</h3>
+                        <div class="work-meta">
+                            <span class="work-type">Shu Embroidery</span>
+                            <span class="work-year">Qing Dynasty</span>
+                        </div>
+                        <p>A Qing dynasty Shu embroidery masterpiece that depicts lotus and carp with bright colors and vivid local Sichuan style.</p>
+                    </div>
+                </div>
+
+                <div class="work-item" data-type="shu">
+                    <img src="images/山水图.jpg" alt="Shu Embroidery 'Landscape'" class="work-image">
+                    <div class="work-content">
+                        <h3>Shu Embroidery "Landscape"</h3>
+                        <div class="work-meta">
+                            <span class="work-type">Shu Embroidery</span>
+                            <span class="work-year">Contemporary</span>
+                        </div>
+                        <p>A contemporary Shu embroidery work depicting a landscape, using exquisite stitches to convey depth and space.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Works -->
+    <section class="featured-works">
+        <div class="container">
+            <h2>Featured Works</h2>
+            <div class="featured-container">
+                <!-- Xiang Embroidery 'Hundred Birds Paying Homage to the Phoenix' -->
+                <div class="featured-item">
+                    <img src="images/百鸟朝凤.jpg" alt="Xiang Embroidery 'Hundred Birds Paying Homage to the Phoenix'" class="featured-image">
+                    <div class="featured-content">
+                        <h3>Xiang Embroidery "Hundred Birds Paying Homage to the Phoenix"</h3>
+                        <div class="featured-meta">
+                            <span class="work-type">Xiang Embroidery</span>
+                            <span class="work-year">Contemporary</span>
+                        </div>
+                        <p>This piece is one of the representative works of Xiang embroidery. It centers on a phoenix surrounded by various birds, symbolizing good fortune and prosperity.</p>
+                        <p>The piece uses Xiang embroidery's unique "hair stitch" technique to delicately portray the texture and expression of the birds' feathers. The colors are vivid yet harmonious, and the composition is full and layered, fully showcasing Xiang embroidery's artistic style.</p>
+                        <p>This work has won gold awards at several international exhibitions and is praised as a "treasure of Eastern art."</p>
+                    </div>
+                </div>
+
+                <!-- Suzhou Embroidery 'Cat' -->
+                <div class="featured-item">
+                    <img src="images/猫.jpg" alt="Suzhou Embroidery 'Cat'" class="featured-image">
+                    <div class="featured-content">
+                        <h3>Suzhou Embroidery "Cat"</h3>
+                        <div class="featured-meta">
+                            <span class="work-type">Suzhou Embroidery</span>
+                            <span class="work-year">Modern</span>
+                        </div>
+                        <p>This "Cat" piece is one of modern Suzhou embroidery master Shen Shou's representative works. It uses fine stitches to depict the texture and expression of the cat's fur lifelike.</p>
+                        <p>The piece uses Suzhou embroidery's unique "random-stitch" technique, applying Western painting's light and shadow perspective to embroidery, significantly enhancing its artistic expressiveness. The cat's eyes are especially vivid, as if they can communicate with viewers.</p>
+                        <p>This work is currently held in the Suzhou Museum and is an important representative of Suzhou embroidery art.</p>
+                    </div>
+                </div>
+
+                <!-- Guangdong Embroidery 'Phoenix Welcomes the Sun' -->
+                <div class="featured-item">
+                    <img src="images/丹凤朝阳.jpg" alt="Guangdong Embroidery 'Phoenix Welcomes the Sun'" class="featured-image">
+                    <div class="featured-content">
+                        <h3>Guangdong Embroidery "Phoenix Welcomes the Sun"</h3>
+                        <div class="featured-meta">
+                            <span class="work-type">Guangdong Embroidery</span>
+                            <span class="work-year">Qing Dynasty</span>
+                        </div>
+                        <p>This "Phoenix Welcomes the Sun" work is a Qing dynasty Guangdong embroidery treasure that uses phoenix and sun motifs to symbolize auspiciousness and brightness.</p>
+                        <p>The piece employs precious materials such as gold thread, silver thread, and peacock feather thread, creating a magnificent and radiant appearance. The stitching is delicate and the pattern intricate, fully showcasing Guangdong embroidery's artistic characteristics.</p>
+                        <p>It was once an imperial tribute and is now part of the Palace Museum collection, representing an important heritage of Chinese embroidery art.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 大图模态框 -->
+    <div class="modal" id="workModal">
+        <span class="close-modal">&times;</span>
+        <button class="modal-prev">&#10094;</button>
+        <button class="modal-next">&#10095;</button>
+        <div class="modal-content">
+            <img class="modal-image" id="modalImage" src="" alt="作品大图">
+            <div class="modal-details">
+                <h3 id="modalTitle"></h3>
+                <div class="work-meta">
+                    <span class="work-type" id="modalType"></span>
+                    <span class="work-year" id="modalYear"></span>
+                </div>
+                <p id="modalDescription"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 底部区域 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <h3>Chinese Embroidery Culture</h3>
+                    <p>Preserving a thousand-year craft, celebrating Chinese culture</p>
+                </div>
+                <div class="footer-links">
+                    <a href="index.html">Home</a>
+                    <a href="history.html">History</a>
+                    <a href="types.html">Embroidery Types</a>
+                    <a href="works.html">Classic Works</a>
+                    <a href="techniques.html">Techniques</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // 筛选功能
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const workItems = document.querySelectorAll('.work-item');
+
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function () {
+                    // 移除所有按钮的active类
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    // 给当前按钮添加active类
+                    this.classList.add('active');
+
+                    const filterValue = this.getAttribute('data-filter');
+
+                    // 筛选作品
+                    workItems.forEach(item => {
+                        if (filterValue === 'all' || item.getAttribute('data-type') === filterValue) {
+                            item.style.display = 'block';
+                        } else {
+                            item.style.display = 'none';
+                        }
+                    });
+                });
+            });
+
+            // 大图模态框功能
+            const modal = document.getElementById('workModal');
+            const modalImage = document.getElementById('modalImage');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalType = document.getElementById('modalType');
+            const modalYear = document.getElementById('modalYear');
+            const modalDescription = document.getElementById('modalDescription');
+            const closeModal = document.querySelector('.close-modal');
+            const modalPrev = document.querySelector('.modal-prev');
+            const modalNext = document.querySelector('.modal-next');
+
+            let currentWorkIndex = 0;
+            let filteredWorks = Array.from(workItems);
+
+            // 打开模态框
+            workItems.forEach((item, index) => {
+                item.addEventListener('click', function () {
+                    currentWorkIndex = filteredWorks.findIndex(work => work === item);
+                    openModal(item);
+                });
+            });
+
+            // 筛选按钮点击时更新过滤后的作品列表
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function () {
+                    const filterValue = this.getAttribute('data-filter');
+
+                    filteredWorks = Array.from(workItems).filter(item => {
+                        return filterValue === 'all' || item.getAttribute('data-type') === filterValue;
+                    });
+                });
+            });
+
+            // 打开模态框函数
+            function openModal(item) {
+                const imgSrc = item.querySelector('.work-image').src;
+                const title = item.querySelector('h3').textContent;
+                const type = item.querySelector('.work-type').textContent;
+                const year = item.querySelector('.work-year').textContent;
+                const description = item.querySelector('p').textContent;
+
+                modalImage.src = imgSrc;
+                modalTitle.textContent = title;
+                modalType.textContent = type;
+                modalYear.textContent = year;
+                modalDescription.textContent = description;
+
+                modal.style.display = 'flex';
+                document.body.style.overflow = 'hidden'; // 禁止背景滚动
+            }
+
+            // 关闭模态框
+            closeModal.addEventListener('click', function () {
+                modal.style.display = 'none';
+                document.body.style.overflow = ''; // 恢复背景滚动
+            });
+
+            // 点击模态框外部关闭
+            modal.addEventListener('click', function (event) {
+                if (event.target === modal) {
+                    modal.style.display = 'none';
+                    document.body.style.overflow = '';
+                }
+            });
+
+            // 上一个作品
+            modalPrev.addEventListener('click', function (event) {
+                event.stopPropagation();
+                currentWorkIndex = (currentWorkIndex - 1 + filteredWorks.length) % filteredWorks.length;
+                openModal(filteredWorks[currentWorkIndex]);
+            });
+
+            // 下一个作品
+            modalNext.addEventListener('click', function (event) {
+                event.stopPropagation();
+                currentWorkIndex = (currentWorkIndex + 1) % filteredWorks.length;
+                openModal(filteredWorks[currentWorkIndex]);
+            });
+
+            // 键盘导航
+            document.addEventListener('keydown', function (event) {
+                if (modal.style.display === 'flex') {
+                    if (event.key === 'Escape') {
+                        modal.style.display = 'none';
+                        document.body.style.overflow = '';
+                    } else if (event.key === 'ArrowLeft') {
+                        currentWorkIndex = (currentWorkIndex - 1 + filteredWorks.length) % filteredWorks.length;
+                        openModal(filteredWorks[currentWorkIndex]);
+                    } else if (event.key === 'ArrowRight') {
+                        currentWorkIndex = (currentWorkIndex + 1) % filteredWorks.length;
+                        openModal(filteredWorks[currentWorkIndex]);
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

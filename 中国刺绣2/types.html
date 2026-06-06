@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Embroidery Types - Chinese Embroidery Heritage</title>
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        /* 刺绣种类页面特有样式 */
+        .types-section {
+            padding: 120px 0 80px;
+            background-color: #f5f0e6;
+        }
+
+        .types-section h2 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 80px;
+            position: relative;
+        }
+
+        .types-section h2::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 4px;
+            background-color: #D4AF37;
+        }
+
+        /* 刺绣种类卡片 */
+        .embroidery-types {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .embroidery-card {
+            background-color: #fff;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .embroidery-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.12);
+        }
+
+        .card-header {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card-image-container {
+            width: 100%;
+            height: 280px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #f8f4ea;
+            border-bottom: 3px solid #D4AF37;
+        }
+
+        .card-image {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            transition: transform 0.6s ease;
+            padding: 20px;
+        }
+
+        .embroidery-card:hover .card-image {
+            transform: scale(1.08);
+        }
+
+        .card-header h3 {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            margin: 0;
+            padding: 15px 20px;
+            background: linear-gradient(to top, rgba(140, 28, 19, 0.9), transparent);
+            color: #fff;
+            font-size: 1.8rem;
+            text-align: center;
+        }
+
+        .card-subtitle {
+            position: absolute;
+            bottom: 55px;
+            left: 0;
+            right: 0;
+            margin: 0;
+            padding: 5px 20px;
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1rem;
+            text-align: center;
+            font-weight: normal;
+        }
+
+        .card-body {
+            padding: 30px;
+        }
+
+        .card-feature {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #D4AF37;
+            margin-bottom: 20px;
+            display: block;
+            text-align: center;
+        }
+
+        .card-detail {
+            display: none;
+            margin-top: 20px;
+            padding: 20px;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            background-color: #f9f6f0;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .card-detail p {
+            margin-bottom: 15px;
+            line-height: 1.6;
+            color: #666;
+        }
+
+        .card-detail p:last-child {
+            margin-bottom: 0;
+        }
+
+        .detail-btn {
+            background-color: #8C1C13;
+            color: #fff;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: block;
+            margin: 20px auto 0;
+            box-shadow: 0 4px 12px rgba(140, 28, 19, 0.2);
+        }
+
+        .detail-btn:hover {
+            background-color: #6a140d;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(140, 28, 19, 0.3);
+        }
+
+        /* 对比专区 */
+        .comparison-section {
+            padding: 80px 0;
+            background-color: #f9f6f0;
+        }
+
+        .comparison-section h2 {
+            font-size: 2.2rem;
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        .comparison-section h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background-color: #D4AF37;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            max-width: 1000px;
+            margin: 0 auto;
+            background-color: #fff;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .comparison-table th,
+        .comparison-table td {
+            padding: 15px 20px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        .comparison-table th {
+            background-color: #8C1C13;
+            color: #fff;
+            font-weight: 600;
+        }
+
+        .comparison-table tr:nth-child(even) {
+            background-color: #f5f0e6;
+        }
+
+        .comparison-table tr:hover {
+            background-color: #fff8e8;
+        }
+
+        /* 动画效果 */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 992px) {
+            .embroidery-types {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+
+            .types-section h2,
+            .comparison-section h2 {
+                font-size: 1.8rem;
+            }
+
+            .embroidery-types {
+                grid-template-columns: 1fr;
+                padding: 0 20px;
+            }
+
+            .comparison-table {
+                display: block;
+                overflow-x: auto;
+            }
+
+            .type-card {
+                max-width: 100%;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .types-section {
+                padding: 100px 0 60px;
+            }
+
+            .comparison-section {
+                padding: 60px 0;
+            }
+
+            .type-content h3 {
+                font-size: 1.5rem;
+            }
+
+            .type-feature {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <header class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">Embroidery Culture</a>
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="history.html">History</a>
+                <a href="types.html" class="active">Embroidery Types</a>
+                <a href="works.html">Classic Works</a>
+                <a href="techniques.html">Techniques</a>
+            </nav>
+            <div class="mobile-menu-btn">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Embroidery Types Section -->
+    <section class="types-section">
+        <div class="container">
+            <h2>Chinese Embroidery Styles</h2>
+
+            <!-- 刺绣种类卡片 -->
+            <div class="embroidery-types">
+                <div class="embroidery-card">
+                    <div class="card-header">
+                        <div class="card-image-container">
+                            <img src="images/苏绣.jpg" alt="苏绣" class="card-image">
+                        </div>
+                        <p class="card-subtitle">Suzhou, Jiangsu</p>
+                        <h3 class="card-title">Suzhou Embroidery</h3>
+                    </div>
+                    <div class="card-body">
+                        <p class="card-feature">Key Traits: even, smooth, fine, dense, balanced, harmonious, luminous</p>
+                        <div class="card-detail" id="suxiu-detail">
+                            <p>Suzhou embroidery is one of the Four Great Embroideries of China, with a long history dating back to the Spring and Autumn period and flourishing during the Ming and Qing dynasties. It is known for its delicate stitches, elegant colors, and beautiful patterns.</p>
+                            <p>Representative works include "Cat" and "Hundred Birds Paying Homage to the Phoenix," and it excels at embroidered subjects such as flowers, birds, landscapes, and figures.</p>
+                            <p>Suzhou embroidery uses more than 40 stitch types, among which satin stitch, split stitch, long and short stitch, and seed stitch are most common.</p>
+                        </div>
+                        <button class="detail-btn" onclick="toggleDetail('suxiu-detail')">Show Details</button>
+                    </div>
+                </div>
+
+                <div class="embroidery-card">
+                    <div class="card-header">
+                        <div class="card-image-container">
+                            <img src="images/湘绣.jpg" alt="湘绣" class="card-image">
+                        </div>
+                        <p class="card-subtitle">Changsha, Hunan</p>
+                        <h3 class="card-title">Xiang Embroidery</h3>
+                    </div>
+                    <div class="card-body">
+                        <p class="card-feature">Key Traits: realistic style, famous for tigers</p>
+                        <div class="card-detail" id="xiangxiu-detail">
+                            <p>Xiang embroidery is a traditional craft from Hunan province that began in the Han dynasty and developed through the Ming and Qing dynasties. It is known for precise stitches, bright colors, and vivid imagery.</p>
+                            <p>Xiang embroidery is renowned for depicting birds and beasts, especially tigers and lions, giving rise to the saying "Suzhou cats, Xiang tigers."</p>
+                            <p>Representative works include "Lion and Tiger" and "Hundred Birds Paying Homage to the Phoenix."</p>
+                        </div>
+                        <button class="detail-btn" onclick="toggleDetail('xiangxiu-detail')">Show Details</button>
+                    </div>
+                </div>
+
+                <div class="embroidery-card">
+                    <div class="card-header">
+                        <div class="card-image-container">
+                            <img src="images/粤绣.jpg" alt="粤绣" class="card-image">
+                        </div>
+                        <p class="card-subtitle">Guangzhou, Guangdong</p>
+                        <h3 class="card-title">Guangdong Embroidery</h3>
+                    </div>
+                    <div class="card-body">
+                        <p class="card-feature">Key Traits: vibrant colors, strong decorative style</p>
+                        <div class="card-detail" id="yuexiu-detail">
+                            <p>Guangdong embroidery is a traditional craft from Guangdong province, including the Cantonese and Chaozhou schools. It is known for vivid colors, full patterns, and strong decorative appeal.</p>
+                            <p>Guangdong embroidery specializes in auspicious motifs such as flowers, birds, dragons, and phoenixes. It often uses gold and silver threads and elaborate couching techniques.</p>
+                            <p>Representative works include "Hundred Birds Paying Homage to the Phoenix" and "Phoenix Welcomes the Sun."</p>
+                        </div>
+                        <button class="detail-btn" onclick="toggleDetail('yuexiu-detail')">Show Details</button>
+                    </div>
+                </div>
+
+                <div class="embroidery-card">
+                    <div class="card-header">
+                        <div class="card-image-container">
+                            <img src="images/蜀绣.jpg" alt="蜀绣" class="card-image">
+                        </div>
+                        <p class="card-subtitle">Chengdu, Sichuan</p>
+                        <h3 class="card-title">Shu Embroidery</h3>
+                    </div>
+                    <div class="card-body">
+                        <p class="card-feature">Key Traits: meticulous, delicate, bright colors</p>
+                        <div class="card-detail" id="shuxiu-detail">
+                            <p>Shu embroidery is a traditional craft from Sichuan province with a long history dating back to the Han dynasty and flourishing during the Tang and Song dynasties. It is known for careful stitching, bright colors, and exquisite patterns.</p>
+                            <p>Shu embroidery excels at depicting flowers, birds, beasts, and landscapes, especially carp and pandas rendered in lifelike detail.</p>
+                            <p>Representative works include "Carp Leaping Over the Dragon Gate" and "Panda."</p>
+                        </div>
+                        <button class="detail-btn" onclick="toggleDetail('shuxiu-detail')">Show Details</button>
+                    </div>
+                </div>
+
+                <div class="embroidery-card">
+                    <div class="card-header">
+                        <div class="card-image-container">
+                            <img src="images/京绣.jpg" alt="京绣" class="card-image">
+                        </div>
+                        <p class="card-subtitle">Beijing</p>
+                        <h3 class="card-title">Beijing Embroidery</h3>
+                    </div>
+                    <div class="card-body">
+                        <p class="card-feature">Key Traits: imperial style, grand and luxurious</p>
+                        <div class="card-detail" id="jingxiu-detail">
+                            <p>Beijing embroidery, also known as court embroidery, is a traditional craft from Beijing that began in the Ming dynasty and was created for the imperial court. It is known for fine stitches, rich colors, and dignified patterns.</p>
+                            <p>Beijing embroidery commonly uses precious materials such as gold and silver threads to depict imperial symbols like dragons and phoenixes.</p>
+                            <p>Representative works include "Dragon Robe" and "Phoenix Crown and Veil."</p>
+                        </div>
+                        <button class="detail-btn" onclick="toggleDetail('jingxiu-detail')">Show Details</button>
+                    </div>
+                </div>
+
+                <div class="embroidery-card">
+                    <div class="card-header">
+                        <div class="card-image-container">
+                            <img src="images/瓯绣.jpg" alt="瓯绣" class="card-image">
+                        </div>
+                        <p class="card-subtitle">Wenzhou, Zhejiang</p>
+                        <h3 class="card-title">Ou Embroidery</h3>
+                    </div>
+                    <div class="card-body">
+                        <p class="card-feature">Key Traits: clever composition, varied stitches</p>
+                        <div class="card-detail" id="ouxiu-detail">
+                            <p>Ou embroidery is a traditional craft from Wenzhou, Zhejiang. It began in the Tang dynasty and flourished during the Ming and Qing dynasties. It is known for clever composition, diverse stitchwork, and harmonious colors.</p>
+                            <p>Ou embroidery excels at depicting figures, landscapes, and flowers and birds, particularly large-scale pieces.</p>
+                            <p>Representative works include "Along the River During the Qingming Festival" and "Hundred Birds Paying Homage to the Phoenix."</p>
+                        </div>
+                        <button class="detail-btn" onclick="toggleDetail('ouxiu-detail')">Show Details</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Comparison Section -->
+    <section class="comparison-section">
+        <div class="container">
+            <h2>Embroidery Style Comparison</h2>
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Embroidery Style</th>
+                        <th>Main Stitch Types</th>
+                        <th>Color Style</th>
+                        <th>Typical Subjects</th>
+                        <th>Representative Works</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Suzhou Embroidery</td>
+                        <td>random stitch, satin stitch, long and short stitch, etc.</td>
+                        <td>elegant colors, harmonious tones</td>
+                        <td>flowers and birds, landscapes, figures, cats</td>
+                        <td>"Cat", "Goldfish"</td>
+                    </tr>
+                    <tr>
+                        <td>Xiang Embroidery</td>
+                        <td>hair stitch, split stitch, mixed stitch, etc.</td>
+                        <td>bright colors, strong contrast</td>
+                        <td>lions, tigers, flowers and birds</td>
+                        <td>"Hundred Birds Paying Homage to the Phoenix", "Roar of the Tiger in the Mountains"</td>
+                    </tr>
+                    <tr>
+                        <td>Guangdong Embroidery</td>
+                        <td>gold and silver thread embroidery, plush thread embroidery, etc.</td>
+                        <td>vivid colors, splendid and majestic</td>
+                        <td>dragons, phoenixes, flowers and birds, figures</td>
+                        <td>"Hundred Birds Paying Homage to the Phoenix", "Phoenix Welcomes the Sun"</td>
+                    </tr>
+                    <tr>
+                        <td>Shu Embroidery</td>
+                        <td>shading stitch, padding stitch, long and short stitch, etc.</td>
+                        <td>bright colors, strong contrast</td>
+                        <td>pandas, lotus carp, flowers and birds</td>
+                        <td>"Panda", "Lotus Carp"</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- 底部区域 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <h3>Chinese Embroidery Culture</h3>
+                    <p>Preserving a thousand-year craft, celebrating Chinese culture</p>
+                </div>
+                <div class="footer-links">
+                    <a href="index.html">Home</a>
+                    <a href="history.html">History</a>
+                    <a href="types.html">Embroidery Types</a>
+                    <a href="works.html">Classic Works</a>
+                    <a href="techniques.html">Techniques</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script>
+        // 刺绣种类卡片展开/收起功能
+        document.addEventListener('DOMContentLoaded', function () {
+            const embroideryCards = document.querySelectorAll('.embroidery-card');
+
+            embroideryCards.forEach(card => {
+                const detailBtn = card.querySelector('.detail-btn');
+
+                detailBtn.addEventListener('click', function () {
+                    const detailSection = card.querySelector('.card-detail');
+                    if (detailSection.style.display === 'block') {
+                        detailSection.style.display = 'none';
+                        detailBtn.textContent = '展开详情';
+                    } else {
+                        detailSection.style.display = 'block';
+                        detailBtn.textContent = '收起详情';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>

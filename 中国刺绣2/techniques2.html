@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Techniques - Chinese Embroidery Heritage</title>
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        /* 技艺传承页面特有样式 */
+        .techniques-section {
+            padding: 120px 0 80px;
+            background-color: #f5f0e6;
+        }
+
+        .techniques-section h2 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 80px;
+            position: relative;
+        }
+
+        .techniques-section h2::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 4px;
+            background-color: #D4AF37;
+        }
+
+        /* 针法展示 */
+        .stitches-section {
+            margin-bottom: 100px;
+        }
+
+        .stitches-section h3 {
+            font-size: 2rem;
+            text-align: center;
+            margin-bottom: 60px;
+            color: #8C1C13;
+        }
+
+        .stitches-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .stitch-card {
+            background-color: #f5f0e6;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .stitch-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .stitch-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .stitch-content {
+            padding: 25px;
+        }
+
+        .stitch-content h4 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: #8C1C13;
+        }
+
+        .stitch-content p {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .stitch-usage {
+            background-color: #D4AF37;
+            color: #fff;
+            padding: 10px 15px;
+            border-radius: 5px;
+            font-weight: 500;
+        }
+
+        /* 匠人故事 */
+        .artisans-section {
+            margin-bottom: 100px;
+        }
+
+        .artisans-section h3 {
+            font-size: 2rem;
+            text-align: center;
+            margin-bottom: 60px;
+            color: #8C1C13;
+        }
+
+        .artisans-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .artisan-card {
+            background-color: #fff;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .artisan-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .artisan-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+        }
+
+        .artisan-content {
+            padding: 25px;
+        }
+
+        .artisan-content h4 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: #8C1C13;
+        }
+
+        .artisan-title {
+            font-style: italic;
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        .artisan-content p {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .artisan-quote {
+            background-color: #f9f6f0;
+            padding: 15px;
+            border-left: 4px solid #D4AF37;
+            font-style: italic;
+            color: #555;
+        }
+
+        .view-more {
+            display: inline-block;
+            color: #8C1C13;
+            font-weight: 500;
+            margin-top: 15px;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .view-more:hover {
+            color: #D4AF37;
+        }
+
+        /* 传承现状 */
+        .heritage-section {
+            background-color: #f9f6f0;
+            padding: 80px 0;
+        }
+
+        .heritage-section h3 {
+            font-size: 2rem;
+            text-align: center;
+            margin-bottom: 60px;
+            color: #8C1C13;
+        }
+
+        .heritage-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            justify-content: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .heritage-item {
+            width: calc(50% - 20px);
+            background-color: #fff;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .heritage-content {
+            padding: 30px;
+        }
+
+        .heritage-content h4 {
+            font-size: 1.6rem;
+            margin-bottom: 20px;
+            color: #8C1C13;
+        }
+
+        .heritage-content p {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .heritage-stats {
+            display: flex;
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #8C1C13;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            color: #666;
+        }
+
+        .heritage-gallery {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .gallery-image {
+            width: 100%;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 5px;
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 992px) {
+
+            .stitches-container,
+            .artisans-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .heritage-item {
+                width: 100%;
+                max-width: 600px;
+            }
+        }
+
+        @media (max-width: 768px) {
+
+            .techniques-section h2,
+            .stitches-section h3,
+            .artisans-section h3,
+            .heritage-section h3 {
+                font-size: 1.8rem;
+            }
+
+            .stitches-container,
+            .artisans-container {
+                grid-template-columns: 1fr;
+                padding: 0 20px;
+            }
+
+            .stitch-content h4,
+            .artisan-content h4,
+            .heritage-content h4 {
+                font-size: 1.3rem;
+            }
+
+            .heritage-stats {
+                flex-wrap: wrap;
+                gap: 20px;
+            }
+
+            .stat-item {
+                width: calc(50% - 10px);
+            }
+
+            .heritage-gallery {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 576px) {
+            .techniques-section {
+                padding: 100px 0 60px;
+            }
+
+            .heritage-section {
+                padding: 60px 0;
+            }
+
+            .stitches-section,
+            .artisans-section {
+                margin-bottom: 60px;
+            }
+
+            .stat-item {
+                width: 100%;
+            }
+
+            .heritage-gallery {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <header class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">Embroidery Culture</a>
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="history.html">History</a>
+                <a href="types.html">Embroidery Types</a>
+                <a href="works.html">Classic Works</a>
+                <a href="techniques.html" class="active">Techniques</a>
+            </nav>
+            <div class="mobile-menu-btn">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Techniques Section -->
+    <section class="techniques-section">
+        <div class="container">
+            <h2>Embroidery Technique Heritage</h2>
+
+            <!-- 针法展示 -->
+            <div class="stitches-section">
+                <h3>Classic stitching</h3>
+                <div class="stitches-container">
+                    <!-- Satin Stitch -->
+                    <div class="stitch-card">
+                        <img src="images/平针.png" alt="Satin stitch technique" class="stitch-image">
+                        <div class="stitch-content">
+                            <h4>Satin Stitch</h4>
+                            <p>Satin stitch is the most basic and commonly used embroidery technique, also known as the straight stitch. It involves bringing the thread up through the fabric on one side and back down on the other, forming straight, even stitches.</p>
+                            <p>The operation is simple, but achieving uniform and tidy stitches requires long practice.</p>
+                            <span class="stitch-usage">Best for: outlines and filling simple color areas</span>
+                        </div>
+                    </div>
+
+                    <!-- Random Stitch -->
+                    <div class="stitch-card">
+                        <img src="images/乱针.jpg" alt="Random stitch technique" class="stitch-image">
+                        <div class="stitch-content">
+                            <h4>Random Stitch</h4>
+                            <p>Random stitch is an innovative embroidery method invented by modern Suzhou embroidery master Shen Shou. It breaks the traditional rule of evenly spaced stitches and closely packed lines, using intersecting threads of varying lengths and directions.</p>
+                            <p>This stitch technique borrows Western painting principles of light and shadow, greatly enhancing the artistic expressiveness of embroidery.</p>
+                            <span class="stitch-usage">Best for: portraits, landscapes, animal fur</span>
+                        </div>
+                    </div>
+
+                    <!-- Seed Stitch -->
+                    <div class="stitch-card">
+                        <img src="images/打籽针.jpg" alt="Seed stitch technique" class="stitch-image">
+                        <div class="stitch-content">
+                            <h4>Seed Stitch</h4>
+                            <p>Seed stitch is a traditional embroidery technique also known as knot stitch. It uses thread wrapped into small knots on the fabric to create a texture resembling sesame seeds.</p>
+                            <p>The unique texture is highly dimensional, often used to highlight flower centers and decorative motifs.</p>
+                            <span class="stitch-usage">Best for: flower centers, accents, decorative details</span>
+                        </div>
+                    </div>
+
+                    <!-- Long and Short Stitch -->
+                    <div class="stitch-card">
+                        <img src="images/套针.jpg" alt="Long and short stitch technique" class="stitch-image">
+                        <div class="stitch-content">
+                            <h4>Long and Short Stitch</h4>
+                            <p>Long and short stitch is a common embroidery technique that uses a series of stitches of varying lengths layered to create a gradient effect.</p>
+                            <p>This technique can produce rich color transitions and depth, and is often used in famous embroidery styles such as Suzhou and Xiang embroidery.</p>
+                            <span class="stitch-usage">Best for: flowers, clothing, color gradients</span>
+                        </div>
+                    </div>
+
+                    <!-- Split Stitch -->
+                    <div class="stitch-card">
+                        <img src="images/滚针.jpg" alt="Split stitch technique" class="stitch-image">
+                        <div class="stitch-content">
+                            <h4>Split Stitch</h4>
+                            <p>Split stitch is used for embroidery on curves, using short and fine stitches arranged along a curve to form a continuous line.</p>
+                            <p>The lines are smooth and natural, often used for vines in floral embroidery and clothing folds on figures.</p>
+                            <span class="stitch-usage">Best for: curves, vines, clothing folds</span>
+                        </div>
+                    </div>
+
+                    <!-- Shading Stitch -->
+                    <div class="stitch-card">
+                        <img src="images/施针.jpg" alt="Shading stitch technique" class="stitch-image">
+                        <div class="stitch-content">
+                            <h4>Shading Stitch</h4>
+                            <p>Shading stitch is a complex embroidery technique that builds on satin stitch by adjusting stitch length and density to create light, shadow, and volume.</p>
+                            <p>It is often used for landscapes, flowers and birds, and other subjects that require a three-dimensional effect.</p>
+                            <span class="stitch-usage">Best for: landscapes, flowers and birds, patterns requiring depth</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 匠人故事 -->
+            <div class="artisans-section">
+                <h3>Artisan Stories</h3>
+                <div class="artisans-container">
+                    <!-- Artisan 1 -->
+                    <div class="artisan-card">
+                        <img src="images/张小红.jpg" alt="Suzhou embroidery master" class="artisan-image">
+                        <div class="artisan-content">
+                            <h4>Zhang Xiaohong</h4>
+                            <div class="artisan-title">National Intangible Cultural Heritage Inheritor of Suzhou Embroidery</div>
+                            <p>Zhang Xiaohong was born into a Suzhou embroidery family and learned Suzhou embroidery from her mother from an early age. She has more than forty years of embroidery experience.</p>
+                            <p>Her works are known for flowers, birds, and figures, and she excels at random stitch embroidery. Her pieces have won awards at domestic and international exhibitions and are held in several museums.</p>
+                            <div class="artisan-quote">"Embroidery is my life. Every stitch carries my emotion and love for traditional culture."</div>
+                            <div class="view-more">Read More >></div>
+                        </div>
+                    </div>
+
+                    <!-- Artisan 2 -->
+                    <div class="artisan-card">
+                        <img src="images/李中华.jpg" alt="Xiang embroidery master" class="artisan-image">
+                        <div class="artisan-content">
+                            <h4>Li Zhonghua</h4>
+                            <div class="artisan-title">Provincial Intangible Cultural Heritage Inheritor of Xiang Embroidery</div>
+                            <p>Li Zhonghua is a representative inheritor of Xiang embroidery who has incorporated modern artistic elements into traditional Xiang embroidery, forming a unique artistic style.</p>
+                            <p>His works often focus on lions and tigers using the "hair stitch" technique, with animal fur rendered strand by strand and lifelike in appearance.</p>
+                            <div class="artisan-quote">"Preservation is not conservatism, and innovation is not abandoning tradition. It means continually developing on the foundation of tradition."</div>
+                            <div class="view-more">Read More >></div>
+                        </div>
+                    </div>
+
+                    <!-- Artisan 3 -->
+                    <div class="artisan-card">
+                        <img src="images/王丽娟.jpg" alt="Guangdong embroidery master" class="artisan-image">
+                        <div class="artisan-content">
+                            <h4>Wang Lijuan</h4>
+                            <div class="artisan-title">Provincial Intangible Cultural Heritage Inheritor of Guangdong Embroidery</div>
+                            <p>Wang Lijuan is a representative inheritor of Guangdong embroidery, specializing in precious materials such as gold and silver thread, creating works that are magnificent and grand.</p>
+                            <p>Her works often feature dragons, phoenixes, and flowers and birds, and have been presented as national gifts to foreign leaders and dignitaries.</p>
+                            <div class="artisan-quote">"The charm of Guangdong embroidery lies in its splendor and refinement. Every piece is the result of time and patience."</div>
+                            <div class="view-more">Read More >></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 传承现状 -->
+    <section class="heritage-section">
+        <div class="container">
+            <h3>Heritage Status</h3>
+                <!-- 进校园 -->
+                <div class="heritage-item">
+                    <div class="heritage-content">
+                        <h4>Embroidery in Schools</h4>
+                        <p>In recent years, embroidery techniques have entered more and more schools and become an important part of traditional culture education. Many primary schools, secondary schools, and universities now offer embroidery courses, helping younger generations learn about and appreciate this traditional craft.</p>
+                        <p>Through embroidery courses, students not only master basic embroidery skills but also strengthen their sense of identity and pride in traditional culture.</p>
+                        <div class="heritage-stats">
+                            <div class="stat-item">
+                                <div class="stat-number">120+</div>
+                                <div class="stat-label">Schools offering courses</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-number">50,000+</div>
+                                <div class="stat-label">Students participating</div>
+                            </div>
+                        </div>
+                        <div class="heritage-gallery">
+                            <img src="images/校园刺绣课.jpg" alt="School embroidery class" class="gallery-image">
+                            <img src="images/学生刺绣作品.jpg" alt="Student embroidery work" class="gallery-image">
+                            <img src="images/刺绣教学.jpg" alt="Embroidery teaching" class="gallery-image">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 非遗保护 -->
+                <div class="heritage-item">
+                    <div class="heritage-content">
+                        <h4>Intangible Heritage Protection and Innovation</h4>
+                        <p>As the country places greater emphasis on intangible cultural heritage protection, embroidery skills have received stronger preservation and inheritance support. Governments and cultural institutions at all levels have launched measures such as establishing inheritance centers, training inheritors, and organizing exhibitions to promote embroidery inheritance and development.</p>
+                        <p>At the same time, many embroidery artists continue to innovate by blending traditional techniques with modern design, creating more embroidery products suited to contemporary life and giving new vitality to this ancient craft.</p>
+                        <div class="heritage-stats">
+                            <div class="stat-item">
+                                <div class="stat-number">86</div>
+                                <div class="stat-label">National inheritors</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-number">200+</div>
+                                <div class="stat-label">Inheritance bases</div>
+                            </div>
+                        </div>
+                        <div class="heritage-gallery">
+                            <img src="images/非遗展览.jpg" alt="Intangible heritage exhibition" class="gallery-image">
+                            <img src="images/创新设计.jpg" alt="Innovative design" class="gallery-image">
+                            <img src="images/刺绣衍生品.jpg" alt="Embroidery derivative products" class="gallery-image">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 底部区域 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <h3>Chinese Embroidery Culture</h3>
+                    <p>Preserving a thousand-year craft, celebrating Chinese culture</p>
+                </div>
+                <div class="footer-links">
+                    <a href="index.html">Home</a>
+                    <a href="history.html">History</a>
+                    <a href="types.html">Embroidery Types</a>
+                    <a href="works.html">Classic Works</a>
+                    <a href="techniques.html">Techniques</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // More artisan stories button behavior
+            const viewMoreButtons = document.querySelectorAll('.view-more');
+
+            viewMoreButtons.forEach(button => {
+                button.addEventListener('click', function () {
+                    // Add topic page navigation logic here; currently simulated with alert
+                    alert('More artisan stories are coming soon');
+                });
+            });
+
+            // 针法卡片悬停效果增强
+            const stitchCards = document.querySelectorAll('.stitch-card');
+
+            stitchCards.forEach(card => {
+                card.addEventListener('mouseenter', function () {
+                    const image = this.querySelector('.stitch-image');
+                    image.style.transform = 'scale(1.05)';
+                    image.style.transition = 'transform 0.5s ease';
+                });
+
+                card.addEventListener('mouseleave', function () {
+                    const image = this.querySelector('.stitch-image');
+                    image.style.transform = 'scale(1)';
+                });
+            });
+
+            // 页面滚动动画
+            const animateOnScroll = function () {
+                const elements = document.querySelectorAll('.stitch-card, .artisan-card, .heritage-item');
+
+                elements.forEach(element => {
+                    const elementPosition = element.getBoundingClientRect().top;
+                    const windowHeight = window.innerHeight;
+
+                    if (elementPosition < windowHeight - 100) {
+                        element.style.opacity = '1';
+                        element.style.transform = 'translateY(0)';
+                    }
+                });
+            };
+
+            // 初始设置
+            document.querySelectorAll('.stitch-card, .artisan-card, .heritage-item').forEach(element => {
+                element.style.opacity = '0';
+                element.style.transform = 'translateY(50px)';
+                element.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            });
+
+            // 监听滚动事件
+            window.addEventListener('scroll', animateOnScroll);
+
+            // 初始触发一次
+            animateOnScroll();
+        });
+    </script>
+</body>
+
+</html>
